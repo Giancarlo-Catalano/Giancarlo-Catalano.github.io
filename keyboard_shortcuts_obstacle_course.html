@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keyboard Shortcuts Obstacle Course</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Minimal base styling: white background, black text, crisp system font */
+    body {
+      background-color: #ffffff;
+      color: #000000;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* High-contrast focus outline for keyboard navigation (Tab / Shift+Tab) */
+    button:focus,
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: 2px solid #000000 !important;
+      outline-offset: 2px !important;
+    }
+
+    /* Green tick box for completed exercises and steps */
+    .tick-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      background-color: #2e7d32;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 3px;
+      margin-left: 8px;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+
+    /* Plain red error box */
+    .error-box {
+      background-color: #ffebee;
+      border: 1px solid #c62828;
+      color: #c62828;
+      padding: 6px 10px;
+      margin-top: 8px;
+      font-size: 0.9rem;
+      border-radius: 3px;
+    }
+
+    .hidden-el {
+      display: none !important;
+    }
+
+    /* Crisp minimal form controls */
+    input[type="text"],
+    select,
+    textarea {
+      border: 1px solid #666666;
+      background-color: #ffffff;
+      color: #000000;
+      padding: 6px 8px;
+      border-radius: 3px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.95rem;
+    }
+
+    input[readonly] {
+      background-color: #f5f5f5;
+    }
+
+    button.ctrl-btn {
+      border: 1px solid #000000;
+      background-color: #ffffff;
+      color: #000000;
+      padding: 6px 14px;
+      border-radius: 3px;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    button.ctrl-btn:hover {
+      background-color: #f0f0f0;
+    }
+
+    button.ctrl-btn:active {
+      background-color: #e0e0e0;
+    }
+  </style>
+</head>
+<body class="bg-white text-black">
+
+  <!-- Main Obstacle Course Container -->
+  <main id="course-container" class="max-w-3xl mx-auto p-4 sm:p-6 space-y-6">
+
+    <!-- SECTION 1: Basic Controls -->
+    <section id="section-1" class="border border-[#ccc] p-4 sm:p-5 rounded">
+      <h2 class="text-base font-bold mb-4 flex items-center">
+        1. Basic Controls
+        <span id="sec1-tick" class="tick-box hidden-el" aria-label="Section 1 complete">✓</span>
+      </h2>
+
+      <!-- 1.1 Radio: Are you human? -->
+      <div class="mb-5 pb-4 border-b border-[#eee]">
+        <div class="mb-2 flex items-center flex-wrap">
+          <span>1.1 Are you human?</span>
+          <span id="s1q1-tick" class="tick-box hidden-el" aria-label="Complete">✓</span>
+        </div>
+        <div class="flex items-center gap-6">
+          <label class="inline-flex items-center gap-2 cursor-pointer p-1">
+            <input type="radio" name="s1q1" value="yes"> Yes
+          </label>
+          <label class="inline-flex items-center gap-2 cursor-pointer p-1">
+            <input type="radio" name="s1q1" value="no"> No
+          </label>
+        </div>
+        <div id="s1q1-err" class="error-box hidden-el" role="alert">Incorrect answer.</div>
+      </div>
+
+      <!-- 1.2 Dropdown: Are you over 16? -->
+      <div class="mb-5 pb-4 border-b border-[#eee]">
+        <div class="mb-2 flex items-center flex-wrap">
+          <label for="s1q2-select">1.2 Are you over 16?</label>
+          <span id="s1q2-tick" class="tick-box hidden-el" aria-label="Complete">✓</span>
+        </div>
+        <select id="s1q2-select" class="w-40">
+          <option value="--">--</option>
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+        </select>
+        <div id="s1q2-err" class="error-box hidden-el" role="alert">Incorrect answer.</div>
+      </div>
+
+      <!-- 1.3 Radio: Are you in Germany right now? -->
+      <div class="mb-5 pb-4 border-b border-[#eee]">
+        <div class="mb-2 flex items-center flex-wrap">
+          <span>1.3 Are you in Germany right now?</span>
+          <span id="s1q3-tick" class="tick-box hidden-el" aria-label="Complete">✓</span>
+        </div>
+        <div class="flex items-center gap-6">
+          <label class="inline-flex items-center gap-2 cursor-pointer p-1">
+            <input type="radio" name="s1q3" value="yes"> Yes
+          </label>
+          <label class="inline-flex items-center gap-2 cursor-pointer p-1">
+            <input type="radio" name="s1q3" value="no"> No
+          </label>
+        </div>
+        <div id="s1q3-err" class="error-box hidden-el" role="alert">Incorrect answer.</div>
+      </div>
+
+      <!-- 1.4 Checkboxes: Select only the animals -->
+      <div class="mb-5 pb-4 border-b border-[#eee]">
+        <div class="mb-2 flex items-center flex-wrap">
+          <span>1.4 Select only the animals:</span>
+          <span id="s1q4-tick" class="tick-box hidden-el" aria-label="Complete">✓</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-6">
+          <label class="inline-flex items-center gap-2 cursor-pointer p-1">
+            <input type="checkbox" id="s1q4-cat" value="cat"> Cat
+          </label>
+          <label class="inline-flex items-center gap-2 cursor-pointer p-1">
+            <input type="checkbox" id="s1q4-table" value="table"> Table
+          </label>
+          <label class="inline-flex items-center gap-2 cursor-pointer p-1">
+            <input type="checkbox" id="s1q4-dog" value="dog"> Dog
+          </label>
+          <label class="inline-flex items-center gap-2 cursor-pointer p-1">
+            <input type="checkbox" id="s1q4-chair" value="chair"> Chair
+          </label>
+        </div>
+        <div id="s1q4-err" class="error-box hidden-el" role="alert">Incorrect selection. Only select the animals.</div>
+      </div>
+
+      <!-- 1.5 Buttons: Press the 'Next' button -->
+      <div>
+        <div class="mb-2 flex items-center flex-wrap">
+          <span>1.5 Press the 'Next' button:</span>
+          <span id="s1q5-tick" class="tick-box hidden-el" aria-label="Complete">✓</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <button type="button" id="s1q5-wrong" class="ctrl-btn">Wrong</button>
+          <button type="button" id="s1q5-next" class="ctrl-btn">Next</button>
+          <button type="button" id="s1q5-cancel" class="ctrl-btn">Cancel</button>
+        </div>
+        <div id="s1q5-err" class="error-box hidden-el" role="alert">Wrong button pressed.</div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Single-Line Text Editing -->
+    <section id="section-2" class="border border-[#ccc] p-4 sm:p-5 rounded">
+      <h2 class="text-base font-bold mb-3 flex items-center">
+        2. Single-Line Text Editing
+        <span id="sec2-tick" class="tick-box hidden-el" aria-label="Section 2 complete">✓</span>
+      </h2>
+
+      <ol id="s2-steps" class="list-decimal list-inside space-y-2 mb-3 text-sm sm:text-base">
+        <li id="s2-step-1">
+          <span>Type these animals in alphabetical order, separated by spaces: <code>zebra ant dog cat</code></span>
+          <span id="s2-tick-1" class="tick-box hidden-el" aria-label="Step 1 complete">✓</span>
+        </li>
+        <li id="s2-step-2" class="hidden-el">
+          <span>Make the third word CAPITAL letters</span>
+          <span id="s2-tick-2" class="tick-box hidden-el" aria-label="Step 2 complete">✓</span>
+        </li>
+        <li id="s2-step-3" class="hidden-el">
+          <span>Delete the fourth word</span>
+          <span id="s2-tick-3" class="tick-box hidden-el" aria-label="Step 3 complete">✓</span>
+        </li>
+        <li id="s2-step-4" class="hidden-el">
+          <span>Add "fish " to the start of the line</span>
+          <span id="s2-tick-4" class="tick-box hidden-el" aria-label="Step 4 complete">✓</span>
+        </li>
+        <li id="s2-step-5" class="hidden-el">
+          <span>Replace all spaces with ","</span>
+          <span id="s2-tick-5" class="tick-box hidden-el" aria-label="Step 5 complete">✓</span>
+        </li>
+      </ol>
+
+      <div id="s2-err" class="error-box hidden-el mb-3" role="alert">Text does not match the current step.</div>
+
+      <input
+        type="text"
+        id="s2-input"
+        class="w-full"
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="off"
+        spellcheck="false"
+        aria-label="Single-line text editing input"
+      >
+    </section>
+
+    <!-- SECTION 3: Select All, Copy, Cut, Paste -->
+    <section id="section-3" class="border border-[#ccc] p-4 sm:p-5 rounded">
+      <h2 class="text-base font-bold mb-3 flex items-center">
+        3. Select All, Copy, Cut, Paste
+        <span id="sec3-tick" class="tick-box hidden-el" aria-label="Section 3 complete">✓</span>
+      </h2>
+
+      <ol id="s3-steps" class="list-decimal list-inside space-y-2 mb-3 text-sm sm:text-base">
+        <li id="s3-step-1">
+          <span>Select all text in Box A, copy it, and paste it into Box B.</span>
+          <span id="s3-tick-1" class="tick-box hidden-el" aria-label="Step 1 complete">✓</span>
+        </li>
+        <li id="s3-step-2" class="hidden-el">
+          <span>Cut the word "shortcuts" from Box B and paste it at the end of Box B, separated by a single space.</span>
+          <span id="s3-tick-2" class="tick-box hidden-el" aria-label="Step 2 complete">✓</span>
+        </li>
+        <li id="s3-step-3" class="hidden-el">
+          <span>Copy all text from Box B and paste it into Box C twice on one line, separated by a space.</span>
+          <span id="s3-tick-3" class="tick-box hidden-el" aria-label="Step 3 complete">✓</span>
+        </li>
+      </ol>
+
+      <div id="s3-err" class="error-box hidden-el mb-3" role="alert">Text does not match the current step.</div>
+
+      <div class="space-y-3">
+        <div>
+          <label for="s3-box-a" class="block text-sm font-medium mb-1">Box A</label>
+          <input
+            type="text"
+            id="s3-box-a"
+            class="w-full"
+            value="keyboard shortcuts save time"
+            readonly
+            spellcheck="false"
+          >
+        </div>
+        <div>
+          <label for="s3-box-b" class="block text-sm font-medium mb-1">Box B</label>
+          <input
+            type="text"
+            id="s3-box-b"
+            class="w-full"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+          >
+        </div>
+        <div>
+          <label for="s3-box-c" class="block text-sm font-medium mb-1">Box C</label>
+          <input
+            type="text"
+            id="s3-box-c"
+            class="w-full"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Multi-Line Text Editing & Undo -->
+    <section id="section-4" class="border border-[#ccc] p-4 sm:p-5 rounded">
+      <h2 class="text-base font-bold mb-3 flex items-center">
+        4. Multi-Line Text Editing &amp; Undo
+        <span id="sec4-tick" class="tick-box hidden-el" aria-label="Section 4 complete">✓</span>
+      </h2>
+
+      <ol id="s4-steps" class="list-decimal list-inside space-y-2 mb-3 text-sm sm:text-base">
+        <li id="s4-step-1">
+          <span>Add a full stop "." to the end of the first line.</span>
+          <span id="s4-tick-1" class="tick-box hidden-el" aria-label="Step 1 complete">✓</span>
+        </li>
+        <li id="s4-step-2" class="hidden-el">
+          <span>Change "wrong" on the second line to "right".</span>
+          <span id="s4-tick-2" class="tick-box hidden-el" aria-label="Step 2 complete">✓</span>
+        </li>
+        <li id="s4-step-3" class="hidden-el">
+          <span>Cut the fourth line ("fourth line last") and paste it as the new first line (4 lines total, no empty lines).</span>
+          <span id="s4-tick-3" class="tick-box hidden-el" aria-label="Step 3 complete">✓</span>
+        </li>
+        <li id="s4-step-4" class="hidden-el">
+          <span>Add "1. " to the start of the first line.</span>
+          <span id="s4-tick-4" class="tick-box hidden-el" aria-label="Step 4 complete">✓</span>
+        </li>
+        <li id="s4-step-5" class="hidden-el">
+          <span>Select all text in this box, delete it, then press Undo to bring it back.</span>
+          <span id="s4-tick-5" class="tick-box hidden-el" aria-label="Step 5 complete">✓</span>
+        </li>
+      </ol>
+
+      <div id="s4-err" class="error-box hidden-el mb-3" role="alert">Text does not match the current step.</div>
+
+      <textarea
+        id="s4-textarea"
+        rows="6"
+        class="w-full"
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="off"
+        spellcheck="false"
+        aria-label="Multi-line text editing area"
+      >first line of text
+second line is wrong
+third line here
+fourth line last</textarea>
+    </section>
+
+    <!-- SECTION 5: Final Check -->
+    <section id="section-5" class="border border-[#ccc] p-4 sm:p-5 rounded">
+      <h2 class="text-base font-bold mb-4 flex items-center">
+        5. Final Check
+        <span id="sec5-tick" class="tick-box hidden-el" aria-label="Section 5 complete">✓</span>
+      </h2>
+
+      <!-- 5.1 Dropdown: Is water wet? -->
+      <div class="mb-4">
+        <div class="mb-2 flex items-center flex-wrap">
+          <label for="s5q1-select">5.1 Is water wet?</label>
+          <span id="s5q1-tick" class="tick-box hidden-el" aria-label="Complete">✓</span>
+        </div>
+        <select id="s5q1-select" class="w-40">
+          <option value="--">--</option>
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+        </select>
+        <div id="s5q1-err" class="error-box hidden-el" role="alert">Incorrect answer.</div>
+      </div>
+
+      <!-- 5.2 Checkbox: Finished -->
+      <div class="mb-5">
+        <div class="flex items-center flex-wrap">
+          <label class="inline-flex items-center gap-2 cursor-pointer p-1">
+            <input type="checkbox" id="s5q2-finished"> Finished
+          </label>
+          <span id="s5q2-tick" class="tick-box hidden-el" aria-label="Complete">✓</span>
+        </div>
+      </div>
+
+      <!-- 5.3 Complete Button -->
+      <div>
+        <button type="button" id="s5-complete-btn" class="ctrl-btn font-semibold">Complete</button>
+        <div id="s5-err" class="error-box hidden-el" role="alert"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Completion Screen (Hidden until all sections are done and Complete is pressed) -->
+  <div id="completion-screen" class="hidden-el min-h-screen w-full bg-white text-black flex flex-col items-center justify-center p-6 text-center">
+    <h1 class="text-5xl sm:text-6xl font-bold tracking-widest mb-8">TURTLE</h1>
+    <ul class="space-y-2 text-base sm:text-lg text-left">
+      <li>Traditional Chinese: 烏龜</li>
+      <li>Simplified Chinese: 乌龟</li>
+      <li>Japanese: 亀</li>
+      <li>Arabic: سلحفاة</li>
+      <li>Hausa: Kunkuru</li>
+      <li>Russian: Черепаха</li>
+      <li>Tajik: Сангпушт</li>
+    </ul>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Utility: normalize line endings (\r\n -> \n) for cross-platform reliability
+      function normalizeText(str) {
+        return str.replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+      }
+
+      // Utility: toggle visibility of an element
+      function setVisible(el, visible) {
+        if (!el) return;
+        if (visible) {
+          el.classList.remove('hidden-el');
+        } else {
+          el.classList.add('hidden-el');
+        }
+      }
+
+      // ==========================================
+      // STATE TRACKING
+      // ==========================================
+      const state = {
+        s1: { q1: false, q2: false, q3: false, q4: false, q5: false },
+        s2: { currentStep: 1, done: false },
+        s3: { currentStep: 1, done: false },
+        s4: { currentStep: 1, done: false, deletedInStep5: false },
+        s5: { q1: false, q2: false }
+      };
+
+      // ==========================================
+      // SECTION 1: BASIC CONTROLS
+      // ==========================================
+      function updateSection1Status() {
+        const allDone = state.s1.q1 && state.s1.q2 && state.s1.q3 && state.s1.q4 && state.s1.q5;
+        setVisible(document.getElementById('sec1-tick'), allDone);
+      }
+
+      // 1.1 Radio: Are you human? (Correct: yes)
+      document.querySelectorAll('input[name="s1q1"]').forEach(function (radio) {
+        radio.addEventListener('change', function () {
+          const isYes = this.value === 'yes';
+          state.s1.q1 = isYes;
+          setVisible(document.getElementById('s1q1-tick'), isYes);
+          setVisible(document.getElementById('s1q1-err'), !isYes);
+          updateSection1Status();
+        });
+      });
+
+      // 1.2 Dropdown: Are you over 16? (Correct: yes)
+      const s1q2Select = document.getElementById('s1q2-select');
+      s1q2Select.addEventListener('change', function () {
+        const val = this.value;
+        const isYes = val === 'yes';
+        const isNo = val === 'no';
+        state.s1.q2 = isYes;
+        setVisible(document.getElementById('s1q2-tick'), isYes);
+        setVisible(document.getElementById('s1q2-err'), isNo);
+        updateSection1Status();
+      });
+
+      // 1.3 Radio: Are you in Germany right now? (Correct: no)
+      document.querySelectorAll('input[name="s1q3"]').forEach(function (radio) {
+        radio.addEventListener('change', function () {
+          const isNo = this.value === 'no';
+          state.s1.q3 = isNo;
+          setVisible(document.getElementById('s1q3-tick'), isNo);
+          setVisible(document.getElementById('s1q3-err'), !isNo);
+          updateSection1Status();
+        });
+      });
+
+      // 1.4 Checkboxes: Select only the animals (Cat & Dog checked, Table & Chair unchecked)
+      const s1q4Cat = document.getElementById('s1q4-cat');
+      const s1q4Table = document.getElementById('s1q4-table');
+      const s1q4Dog = document.getElementById('s1q4-dog');
+      const s1q4Chair = document.getElementById('s1q4-chair');
+
+      function checkS1Q4() {
+        const wrongChecked = s1q4Table.checked || s1q4Chair.checked;
+        const correct = s1q4Cat.checked && s1q4Dog.checked && !wrongChecked;
+        state.s1.q4 = correct;
+        setVisible(document.getElementById('s1q4-tick'), correct);
+        setVisible(document.getElementById('s1q4-err'), wrongChecked);
+        updateSection1Status();
+      }
+      [s1q4Cat, s1q4Table, s1q4Dog, s1q4Chair].forEach(function (cb) {
+        cb.addEventListener('change', checkS1Q4);
+      });
+
+      // 1.5 Buttons: Press 'Next'
+      document.getElementById('s1q5-wrong').addEventListener('click', function () {
+        state.s1.q5 = false;
+        setVisible(document.getElementById('s1q5-tick'), false);
+        setVisible(document.getElementById('s1q5-err'), true);
+        updateSection1Status();
+      });
+
+      document.getElementById('s1q5-cancel').addEventListener('click', function () {
+        state.s1.q5 = false;
+        setVisible(document.getElementById('s1q5-tick'), false);
+        setVisible(document.getElementById('s1q5-err'), true);
+        updateSection1Status();
+      });
+
+      document.getElementById('s1q5-next').addEventListener('click', function () {
+        state.s1.q5 = true;
+        setVisible(document.getElementById('s1q5-tick'), true);
+        setVisible(document.getElementById('s1q5-err'), false);
+        updateSection1Status();
+      });
+
+      // ==========================================
+      // SECTION 2: SINGLE-LINE TEXT EDITING
+      // ==========================================
+      const s2Expected = [
+        'ant cat dog zebra',
+        'ant cat DOG zebra',
+        'ant cat DOG',
+        'fish ant cat DOG',
+        'fish,ant,cat,DOG'
+      ];
+      const s2Input = document.getElementById('s2-input');
+      const s2Err = document.getElementById('s2-err');
+
+      function checkS2Progress() {
+        if (state.s2.done) return;
+        const stepIdx = state.s2.currentStep - 1;
+        if (s2Input.value === s2Expected[stepIdx]) {
+          // Mark current step complete
+          setVisible(document.getElementById('s2-tick-' + state.s2.currentStep), true);
+          setVisible(s2Err, false);
+
+          if (state.s2.currentStep < s2Expected.length) {
+            state.s2.currentStep += 1;
+            setVisible(document.getElementById('s2-step-' + state.s2.currentStep), true);
+          } else {
+            state.s2.done = true;
+            setVisible(document.getElementById('sec2-tick'), true);
+          }
+        }
+      }
+
+      function validateS2Error() {
+        if (state.s2.done) return;
+        const stepIdx = state.s2.currentStep - 1;
+        if (s2Input.value !== s2Expected[stepIdx]) {
+          setVisible(s2Err, true);
+        }
+      }
+
+      s2Input.addEventListener('input', checkS2Progress);
+      s2Input.addEventListener('blur', validateS2Error);
+      s2Input.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          checkS2Progress();
+          validateS2Error();
+        }
+      });
+
+      // ==========================================
+      // SECTION 3: SELECT ALL, COPY, CUT, PASTE
+      // ==========================================
+      const s3BoxB = document.getElementById('s3-box-b');
+      const s3BoxC = document.getElementById('s3-box-c');
+      const s3Err = document.getElementById('s3-err');
+
+      const s3Expected = [
+        'keyboard shortcuts save time',
+        'keyboard save time shortcuts',
+        'keyboard save time shortcuts keyboard save time shortcuts'
+      ];
+
+      function checkS3Progress() {
+        if (state.s3.done) return;
+        let matched = false;
+        if (state.s3.currentStep === 1 && s3BoxB.value === s3Expected[0]) {
+          matched = true;
+        } else if (state.s3.currentStep === 2 && s3BoxB.value === s3Expected[1]) {
+          matched = true;
+        } else if (state.s3.currentStep === 3 && s3BoxC.value === s3Expected[2]) {
+          matched = true;
+        }
+
+        if (matched) {
+          setVisible(document.getElementById('s3-tick-' + state.s3.currentStep), true);
+          setVisible(s3Err, false);
+
+          if (state.s3.currentStep < 3) {
+            state.s3.currentStep += 1;
+            setVisible(document.getElementById('s3-step-' + state.s3.currentStep), true);
+          } else {
+            state.s3.done = true;
+            setVisible(document.getElementById('sec3-tick'), true);
+          }
+        }
+      }
+
+      function validateS3Error(sourceBox) {
+        if (state.s3.done) return;
+        if ((state.s3.currentStep === 1 || state.s3.currentStep === 2) && sourceBox === s3BoxB) {
+          if (s3BoxB.value !== s3Expected[state.s3.currentStep - 1]) {
+            setVisible(s3Err, true);
+          }
+        } else if (state.s3.currentStep === 3 && sourceBox === s3BoxC) {
+          if (s3BoxC.value !== s3Expected[2]) {
+            setVisible(s3Err, true);
+          }
+        }
+      }
+
+      [s3BoxB, s3BoxC].forEach(function (box) {
+        box.addEventListener('input', checkS3Progress);
+        box.addEventListener('blur', function () {
+          validateS3Error(box);
+        });
+        box.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            checkS3Progress();
+            validateS3Error(box);
+          }
+        });
+      });
+
+      // ==========================================
+      // SECTION 4: MULTI-LINE TEXT EDITING & UNDO
+      // ==========================================
+      const s4Textarea = document.getElementById('s4-textarea');
+      const s4Err = document.getElementById('s4-err');
+
+      const s4Expected = [
+        'first line of text.\nsecond line is wrong\nthird line here\nfourth line last',
+        'first line of text.\nsecond line is right\nthird line here\nfourth line last',
+        'fourth line last\nfirst line of text.\nsecond line is right\nthird line here',
+        '1. fourth line last\nfirst line of text.\nsecond line is right\nthird line here'
+      ];
+
+      function checkS4Progress() {
+        if (state.s4.done) return;
+        const val = normalizeText(s4Textarea.value);
+
+        if (state.s4.currentStep <= 4) {
+          const expected = s4Expected[state.s4.currentStep - 1];
+          if (val === expected) {
+            setVisible(document.getElementById('s4-tick-' + state.s4.currentStep), true);
+            setVisible(s4Err, false);
+            state.s4.currentStep += 1;
+            setVisible(document.getElementById('s4-step-' + state.s4.currentStep), true);
+          }
+        } else if (state.s4.currentStep === 5) {
+          // Step 5: Must become completely empty first, then return to Step 4 text via Undo
+          if (val === '') {
+            state.s4.deletedInStep5 = true;
+          } else if (state.s4.deletedInStep5 && val === s4Expected[3]) {
+            setVisible(document.getElementById('s4-tick-5'), true);
+            setVisible(s4Err, false);
+            state.s4.done = true;
+            setVisible(document.getElementById('sec4-tick'), true);
+          }
+        }
+      }
+
+      s4Textarea.addEventListener('input', checkS4Progress);
+      s4Textarea.addEventListener('blur', function () {
+        if (state.s4.done) return;
+        const val = normalizeText(s4Textarea.value);
+        if (state.s4.currentStep <= 4) {
+          if (val !== s4Expected[state.s4.currentStep - 1]) {
+            setVisible(s4Err, true);
+          }
+        } else if (state.s4.currentStep === 5) {
+          // Still not complete on blur (e.g., left empty without undoing, or wrong text)
+          setVisible(s4Err, true);
+        }
+      });
+
+      // ==========================================
+      // SECTION 5: FINAL CHECK & COMPLETION
+      // ==========================================
+      function updateSection5Status() {
+        const allDone = state.s5.q1 && state.s5.q2;
+        setVisible(document.getElementById('sec5-tick'), allDone);
+      }
+
+      const s5q1Select = document.getElementById('s5q1-select');
+      s5q1Select.addEventListener('change', function () {
+        const val = this.value;
+        const isYes = val === 'yes';
+        const isNo = val === 'no';
+        state.s5.q1 = isYes;
+        setVisible(document.getElementById('s5q1-tick'), isYes);
+        setVisible(document.getElementById('s5q1-err'), isNo);
+        updateSection5Status();
+      });
+
+      const s5q2Finished = document.getElementById('s5q2-finished');
+      s5q2Finished.addEventListener('change', function () {
+        state.s5.q2 = this.checked;
+        setVisible(document.getElementById('s5q2-tick'), this.checked);
+        updateSection5Status();
+      });
+
+      const s5CompleteBtn = document.getElementById('s5-complete-btn');
+      const s5Err = document.getElementById('s5-err');
+
+      s5CompleteBtn.addEventListener('click', function () {
+        const incompleteSections = [];
+
+        const s1Done = state.s1.q1 && state.s1.q2 && state.s1.q3 && state.s1.q4 && state.s1.q5;
+        if (!s1Done) incompleteSections.push('Section 1');
+        if (!state.s2.done) incompleteSections.push('Section 2');
+        if (!state.s3.done) incompleteSections.push('Section 3');
+        if (!state.s4.done) incompleteSections.push('Section 4');
+        if (!(state.s5.q1 && state.s5.q2)) incompleteSections.push('Section 5');
+
+        if (incompleteSections.length > 0) {
+          s5Err.textContent = 'Incomplete: ' + incompleteSections.join(', ') + '.';
+          setVisible(s5Err, true);
+          return;
+        }
+
+        // All sections complete: show plain white completion screen with secret word
+        setVisible(s5Err, false);
+        setVisible(document.getElementById('course-container'), false);
+        setVisible(document.getElementById('completion-screen'), true);
+        window.scrollTo(0, 0);
+      });
+    })();
+  </script>
+</body>
+</html>
