@@ -19,6 +19,8 @@
 This is my own personal guide to learning Rust.
 The guides I find on the Internet are still too wordy.
 <ol>
+
+  <li> doing <span class="tt"> let &thing = ... </span> will pattern match and thing is NOT a reference </li>
   <li> The default behaviour of variable assignment is to <strong> move </strong> (i.e. copied and the original variable is unusable) the value being assigned
       if it is not a primitive type.
     <ul>
@@ -76,6 +78,9 @@ The guides I find on the Internet are still too wordy.
   <li> .sqrt, .floor etc... are methods of floats!!!</li>
 
   <li> .iter() creates an iterator over a collection, .to_iter() moves the collection as an iterator, .collect moves an iterator into a collection
+
+
+
 </ol>
 
 </body>
