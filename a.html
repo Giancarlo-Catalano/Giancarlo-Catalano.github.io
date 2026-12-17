@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Keyboard Shortcuts Obstacle Course</title>
+  <title>Keyboard Obstacle Course</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    /* Minimal base styling: white background, black text, crisp system font */
+    /* Extremely plain, minimal, high-contrast base styling */
     body {
       background-color: #ffffff;
       color: #000000;
@@ -15,25 +15,26 @@
       padding: 0;
     }
 
-    /* High-contrast focus outline for keyboard navigation (Tab / Shift+Tab) */
+    /* High-visibility keyboard focus outline on all interactive elements */
     button:focus,
     input:focus,
     select:focus,
     textarea:focus {
-      outline: 2px solid #000000 !important;
+      outline: 3px solid #005fcc !important;
       outline-offset: 2px !important;
     }
 
-    /* Green tick box for completed exercises and steps */
+    /* Green tick box for completed exercises */
     .tick-box {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 20px;
-      height: 20px;
-      background-color: #2e7d32;
+      width: 22px;
+      height: 22px;
+      background-color: #1b5e20;
+      border: 1px solid #1b5e20;
       color: #ffffff;
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 700;
       border-radius: 3px;
       margin-left: 8px;
@@ -41,13 +42,14 @@
       flex-shrink: 0;
     }
 
-    /* Plain red error box */
+    /* Red diagnostic error box */
     .error-box {
       background-color: #ffebee;
       border: 1px solid #c62828;
-      color: #c62828;
+      color: #b71c1c;
       padding: 6px 10px;
       margin-top: 8px;
+      margin-bottom: 8px;
       font-size: 0.9rem;
       border-radius: 3px;
     }
@@ -56,31 +58,33 @@
       display: none !important;
     }
 
-    /* Crisp minimal form controls */
+    /* Utilitarian form controls */
     input[type="text"],
     select,
     textarea {
-      border: 1px solid #666666;
+      border: 1px solid #555555;
       background-color: #ffffff;
       color: #000000;
-      padding: 6px 8px;
+      padding: 7px 9px;
       border-radius: 3px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.95rem;
     }
 
-    input[readonly] {
-      background-color: #f5f5f5;
+    input[readonly],
+    textarea[readonly] {
+      background-color: #f4f4f4;
     }
 
     button.ctrl-btn {
-      border: 1px solid #000000;
+      border: 2px solid #000000;
       background-color: #ffffff;
       color: #000000;
-      padding: 6px 14px;
+      padding: 7px 16px;
       border-radius: 3px;
       cursor: pointer;
       font-size: 0.95rem;
+      font-weight: 600;
     }
 
     button.ctrl-btn:hover {
@@ -90,324 +94,81 @@
     button.ctrl-btn:active {
       background-color: #e0e0e0;
     }
+
+    button.ctrl-btn.selected-btn {
+      background-color: #000000;
+      color: #ffffff;
+    }
+
+    code.target {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background-color: #f2f2f2;
+      border: 1px solid #cccccc;
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-size: 0.92em;
+    }
   </style>
 </head>
 <body class="bg-white text-black">
 
-  <!-- Main Obstacle Course Container -->
-  <main id="course-container" class="max-w-3xl mx-auto p-4 sm:p-6 space-y-6">
+  <!-- =========================================================
+       START SCREEN: Title + 3 Mode Buttons
+  ========================================================== -->
+  <div id="start-screen" class="min-h-screen w-full flex flex-col items-center justify-center p-6">
+    <h1 class="text-3xl sm:text-4xl font-bold mb-8 text-center">Keyboard Obstacle Course</h1>
+    <div class="flex flex-wrap items-center justify-center gap-4">
+      <button type="button" id="btn-mode-easy" class="ctrl-btn px-6 py-3 text-base">Easy</button>
+      <button type="button" id="btn-mode-medium" class="ctrl-btn px-6 py-3 text-base">Medium</button>
+      <button type="button" id="btn-mode-hard" class="ctrl-btn px-6 py-3 text-base">Hard</button>
+    </div>
+  </div>
 
-    <!-- SECTION 1: Basic Controls -->
-    <section id="section-1" class="border border-[#ccc] p-4 sm:p-5 rounded">
-      <h2 class="text-base font-bold mb-4 flex items-center">
-        1. Basic Controls
-        <span id="sec1-tick" class="tick-box hidden-el" aria-label="Section 1 complete">✓</span>
-      </h2>
+  <!-- =========================================================
+       COURSE SCREEN: Numbered Back-to-Back Exercises
+  ========================================================== -->
+  <div id="course-screen" class="hidden-el pb-24">
+    <main id="exercises-container" class="max-w-3xl mx-auto p-4 sm:p-6 space-y-5">
+      <!-- Exercises are dynamically rendered here -->
+    </main>
 
-      <!-- 1.1 Radio: Are you human? -->
-      <div class="mb-5 pb-4 border-b border-[#eee]">
-        <div class="mb-2 flex items-center flex-wrap">
-          <span>1.1 Are you human?</span>
-          <span id="s1q1-tick" class="tick-box hidden-el" aria-label="Complete">✓</span>
+    <!-- Fixed Minimal Bottom Status Bar -->
+    <footer id="status-bar" class="fixed bottom-0 left-0 right-0 bg-white border-t-2 border-black px-4 py-3 z-50">
+      <div class="max-w-3xl mx-auto flex flex-wrap items-center justify-between gap-3 text-sm sm:text-base font-mono">
+        <div class="flex items-center gap-4 sm:gap-6">
+          <span id="status-mode" class="font-bold">Mode: Easy</span>
+          <span id="status-timer">Time: 00:00.0</span>
+          <span id="status-progress">Completed: 0 / 0</span>
         </div>
-        <div class="flex items-center gap-6">
-          <label class="inline-flex items-center gap-2 cursor-pointer p-1">
-            <input type="radio" name="s1q1" value="yes"> Yes
-          </label>
-          <label class="inline-flex items-center gap-2 cursor-pointer p-1">
-            <input type="radio" name="s1q1" value="no"> No
-          </label>
-        </div>
-        <div id="s1q1-err" class="error-box hidden-el" role="alert">Incorrect answer.</div>
+        <button type="button" id="btn-quit" class="ctrl-btn py-1 px-3 text-sm font-sans">Quit / Start</button>
       </div>
+    </footer>
+  </div>
 
-      <!-- 1.2 Dropdown: Are you over 16? -->
-      <div class="mb-5 pb-4 border-b border-[#eee]">
-        <div class="mb-2 flex items-center flex-wrap">
-          <label for="s1q2-select">1.2 Are you over 16?</label>
-          <span id="s1q2-tick" class="tick-box hidden-el" aria-label="Complete">✓</span>
-        </div>
-        <select id="s1q2-select" class="w-40">
-          <option value="--">--</option>
-          <option value="no">No</option>
-          <option value="yes">Yes</option>
-        </select>
-        <div id="s1q2-err" class="error-box hidden-el" role="alert">Incorrect answer.</div>
+  <!-- =========================================================
+       COMPLETION SCREEN: Mode, Final Time, Back to Start
+  ========================================================== -->
+  <div id="completion-screen" class="hidden-el min-h-screen w-full flex flex-col items-center justify-center p-6 text-center">
+    <div class="space-y-4">
+      <p id="final-mode" class="text-2xl sm:text-3xl font-bold font-mono">Mode: Easy</p>
+      <p id="final-time" class="text-2xl sm:text-3xl font-mono">Time: 00:00.0</p>
+      <div class="pt-4">
+        <button type="button" id="btn-back-start" class="ctrl-btn px-6 py-3 text-base">Back to Start</button>
       </div>
-
-      <!-- 1.3 Radio: Are you in Germany right now? -->
-      <div class="mb-5 pb-4 border-b border-[#eee]">
-        <div class="mb-2 flex items-center flex-wrap">
-          <span>1.3 Are you in Germany right now?</span>
-          <span id="s1q3-tick" class="tick-box hidden-el" aria-label="Complete">✓</span>
-        </div>
-        <div class="flex items-center gap-6">
-          <label class="inline-flex items-center gap-2 cursor-pointer p-1">
-            <input type="radio" name="s1q3" value="yes"> Yes
-          </label>
-          <label class="inline-flex items-center gap-2 cursor-pointer p-1">
-            <input type="radio" name="s1q3" value="no"> No
-          </label>
-        </div>
-        <div id="s1q3-err" class="error-box hidden-el" role="alert">Incorrect answer.</div>
-      </div>
-
-      <!-- 1.4 Checkboxes: Select only the animals -->
-      <div class="mb-5 pb-4 border-b border-[#eee]">
-        <div class="mb-2 flex items-center flex-wrap">
-          <span>1.4 Select only the animals:</span>
-          <span id="s1q4-tick" class="tick-box hidden-el" aria-label="Complete">✓</span>
-        </div>
-        <div class="flex flex-wrap items-center gap-6">
-          <label class="inline-flex items-center gap-2 cursor-pointer p-1">
-            <input type="checkbox" id="s1q4-cat" value="cat"> Cat
-          </label>
-          <label class="inline-flex items-center gap-2 cursor-pointer p-1">
-            <input type="checkbox" id="s1q4-table" value="table"> Table
-          </label>
-          <label class="inline-flex items-center gap-2 cursor-pointer p-1">
-            <input type="checkbox" id="s1q4-dog" value="dog"> Dog
-          </label>
-          <label class="inline-flex items-center gap-2 cursor-pointer p-1">
-            <input type="checkbox" id="s1q4-chair" value="chair"> Chair
-          </label>
-        </div>
-        <div id="s1q4-err" class="error-box hidden-el" role="alert">Incorrect selection. Only select the animals.</div>
-      </div>
-
-      <!-- 1.5 Buttons: Press the 'Next' button -->
-      <div>
-        <div class="mb-2 flex items-center flex-wrap">
-          <span>1.5 Press the 'Next' button:</span>
-          <span id="s1q5-tick" class="tick-box hidden-el" aria-label="Complete">✓</span>
-        </div>
-        <div class="flex flex-wrap items-center gap-3">
-          <button type="button" id="s1q5-wrong" class="ctrl-btn">Wrong</button>
-          <button type="button" id="s1q5-next" class="ctrl-btn">Next</button>
-          <button type="button" id="s1q5-cancel" class="ctrl-btn">Cancel</button>
-        </div>
-        <div id="s1q5-err" class="error-box hidden-el" role="alert">Wrong button pressed.</div>
-      </div>
-    </section>
-
-    <!-- SECTION 2: Single-Line Text Editing -->
-    <section id="section-2" class="border border-[#ccc] p-4 sm:p-5 rounded">
-      <h2 class="text-base font-bold mb-3 flex items-center">
-        2. Single-Line Text Editing
-        <span id="sec2-tick" class="tick-box hidden-el" aria-label="Section 2 complete">✓</span>
-      </h2>
-
-      <ol id="s2-steps" class="list-decimal list-inside space-y-2 mb-3 text-sm sm:text-base">
-        <li id="s2-step-1">
-          <span>Type these animals in alphabetical order, separated by spaces: <code>zebra ant dog cat</code></span>
-          <span id="s2-tick-1" class="tick-box hidden-el" aria-label="Step 1 complete">✓</span>
-        </li>
-        <li id="s2-step-2" class="hidden-el">
-          <span>Make the third word CAPITAL letters</span>
-          <span id="s2-tick-2" class="tick-box hidden-el" aria-label="Step 2 complete">✓</span>
-        </li>
-        <li id="s2-step-3" class="hidden-el">
-          <span>Delete the fourth word</span>
-          <span id="s2-tick-3" class="tick-box hidden-el" aria-label="Step 3 complete">✓</span>
-        </li>
-        <li id="s2-step-4" class="hidden-el">
-          <span>Add "fish " to the start of the line</span>
-          <span id="s2-tick-4" class="tick-box hidden-el" aria-label="Step 4 complete">✓</span>
-        </li>
-        <li id="s2-step-5" class="hidden-el">
-          <span>Replace all spaces with ","</span>
-          <span id="s2-tick-5" class="tick-box hidden-el" aria-label="Step 5 complete">✓</span>
-        </li>
-      </ol>
-
-      <div id="s2-err" class="error-box hidden-el mb-3" role="alert">Text does not match the current step.</div>
-
-      <input
-        type="text"
-        id="s2-input"
-        class="w-full"
-        autocomplete="off"
-        autocorrect="off"
-        autocapitalize="off"
-        spellcheck="false"
-        aria-label="Single-line text editing input"
-      >
-    </section>
-
-    <!-- SECTION 3: Select All, Copy, Cut, Paste -->
-    <section id="section-3" class="border border-[#ccc] p-4 sm:p-5 rounded">
-      <h2 class="text-base font-bold mb-3 flex items-center">
-        3. Select All, Copy, Cut, Paste
-        <span id="sec3-tick" class="tick-box hidden-el" aria-label="Section 3 complete">✓</span>
-      </h2>
-
-      <ol id="s3-steps" class="list-decimal list-inside space-y-2 mb-3 text-sm sm:text-base">
-        <li id="s3-step-1">
-          <span>Select all text in Box A, copy it, and paste it into Box B.</span>
-          <span id="s3-tick-1" class="tick-box hidden-el" aria-label="Step 1 complete">✓</span>
-        </li>
-        <li id="s3-step-2" class="hidden-el">
-          <span>Cut the word "shortcuts" from Box B and paste it at the end of Box B, separated by a single space.</span>
-          <span id="s3-tick-2" class="tick-box hidden-el" aria-label="Step 2 complete">✓</span>
-        </li>
-        <li id="s3-step-3" class="hidden-el">
-          <span>Copy all text from Box B and paste it into Box C twice on one line, separated by a space.</span>
-          <span id="s3-tick-3" class="tick-box hidden-el" aria-label="Step 3 complete">✓</span>
-        </li>
-      </ol>
-
-      <div id="s3-err" class="error-box hidden-el mb-3" role="alert">Text does not match the current step.</div>
-
-      <div class="space-y-3">
-        <div>
-          <label for="s3-box-a" class="block text-sm font-medium mb-1">Box A</label>
-          <input
-            type="text"
-            id="s3-box-a"
-            class="w-full"
-            value="keyboard shortcuts save time"
-            readonly
-            spellcheck="false"
-          >
-        </div>
-        <div>
-          <label for="s3-box-b" class="block text-sm font-medium mb-1">Box B</label>
-          <input
-            type="text"
-            id="s3-box-b"
-            class="w-full"
-            autocomplete="off"
-            autocorrect="off"
-            autocapitalize="off"
-            spellcheck="false"
-          >
-        </div>
-        <div>
-          <label for="s3-box-c" class="block text-sm font-medium mb-1">Box C</label>
-          <input
-            type="text"
-            id="s3-box-c"
-            class="w-full"
-            autocomplete="off"
-            autocorrect="off"
-            autocapitalize="off"
-            spellcheck="false"
-          >
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 4: Multi-Line Text Editing & Undo -->
-    <section id="section-4" class="border border-[#ccc] p-4 sm:p-5 rounded">
-      <h2 class="text-base font-bold mb-3 flex items-center">
-        4. Multi-Line Text Editing &amp; Undo
-        <span id="sec4-tick" class="tick-box hidden-el" aria-label="Section 4 complete">✓</span>
-      </h2>
-
-      <ol id="s4-steps" class="list-decimal list-inside space-y-2 mb-3 text-sm sm:text-base">
-        <li id="s4-step-1">
-          <span>Add a full stop "." to the end of the first line.</span>
-          <span id="s4-tick-1" class="tick-box hidden-el" aria-label="Step 1 complete">✓</span>
-        </li>
-        <li id="s4-step-2" class="hidden-el">
-          <span>Change "wrong" on the second line to "right".</span>
-          <span id="s4-tick-2" class="tick-box hidden-el" aria-label="Step 2 complete">✓</span>
-        </li>
-        <li id="s4-step-3" class="hidden-el">
-          <span>Cut the fourth line ("fourth line last") and paste it as the new first line (4 lines total, no empty lines).</span>
-          <span id="s4-tick-3" class="tick-box hidden-el" aria-label="Step 3 complete">✓</span>
-        </li>
-        <li id="s4-step-4" class="hidden-el">
-          <span>Add "1. " to the start of the first line.</span>
-          <span id="s4-tick-4" class="tick-box hidden-el" aria-label="Step 4 complete">✓</span>
-        </li>
-        <li id="s4-step-5" class="hidden-el">
-          <span>Select all text in this box, delete it, then press Undo to bring it back.</span>
-          <span id="s4-tick-5" class="tick-box hidden-el" aria-label="Step 5 complete">✓</span>
-        </li>
-      </ol>
-
-      <div id="s4-err" class="error-box hidden-el mb-3" role="alert">Text does not match the current step.</div>
-
-      <textarea
-        id="s4-textarea"
-        rows="6"
-        class="w-full"
-        autocomplete="off"
-        autocorrect="off"
-        autocapitalize="off"
-        spellcheck="false"
-        aria-label="Multi-line text editing area"
-      >first line of text
-second line is wrong
-third line here
-fourth line last</textarea>
-    </section>
-
-    <!-- SECTION 5: Final Check -->
-    <section id="section-5" class="border border-[#ccc] p-4 sm:p-5 rounded">
-      <h2 class="text-base font-bold mb-4 flex items-center">
-        5. Final Check
-        <span id="sec5-tick" class="tick-box hidden-el" aria-label="Section 5 complete">✓</span>
-      </h2>
-
-      <!-- 5.1 Dropdown: Is water wet? -->
-      <div class="mb-4">
-        <div class="mb-2 flex items-center flex-wrap">
-          <label for="s5q1-select">5.1 Is water wet?</label>
-          <span id="s5q1-tick" class="tick-box hidden-el" aria-label="Complete">✓</span>
-        </div>
-        <select id="s5q1-select" class="w-40">
-          <option value="--">--</option>
-          <option value="no">No</option>
-          <option value="yes">Yes</option>
-        </select>
-        <div id="s5q1-err" class="error-box hidden-el" role="alert">Incorrect answer.</div>
-      </div>
-
-      <!-- 5.2 Checkbox: Finished -->
-      <div class="mb-5">
-        <div class="flex items-center flex-wrap">
-          <label class="inline-flex items-center gap-2 cursor-pointer p-1">
-            <input type="checkbox" id="s5q2-finished"> Finished
-          </label>
-          <span id="s5q2-tick" class="tick-box hidden-el" aria-label="Complete">✓</span>
-        </div>
-      </div>
-
-      <!-- 5.3 Complete Button -->
-      <div>
-        <button type="button" id="s5-complete-btn" class="ctrl-btn font-semibold">Complete</button>
-        <div id="s5-err" class="error-box hidden-el" role="alert"></div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- Completion Screen (Hidden until all sections are done and Complete is pressed) -->
-  <div id="completion-screen" class="hidden-el min-h-screen w-full bg-white text-black flex flex-col items-center justify-center p-6 text-center">
-    <h1 class="text-5xl sm:text-6xl font-bold tracking-widest mb-8">TURTLE</h1>
-    <ul class="space-y-2 text-base sm:text-lg text-left">
-      <li>Traditional Chinese: 烏龜</li>
-      <li>Simplified Chinese: 乌龟</li>
-      <li>Japanese: 亀</li>
-      <li>Arabic: سلحفاة</li>
-      <li>Hausa: Kunkuru</li>
-      <li>Russian: Черепаха</li>
-      <li>Tajik: Сангпушт</li>
-    </ul>
+    </div>
   </div>
 
   <script>
     (function () {
       'use strict';
 
-      // Utility: normalize line endings (\r\n -> \n) for cross-platform reliability
-      function normalizeText(str) {
+      // =========================================================
+      // UTILITIES
+      // =========================================================
+      function normalizeNewlines(str) {
         return str.replace(/\r\n/g, '\n').replace(/\r/g, '\n');
       }
 
-      // Utility: toggle visibility of an element
       function setVisible(el, visible) {
         if (!el) return;
         if (visible) {
@@ -417,315 +178,818 @@ fourth line last</textarea>
         }
       }
 
-      // ==========================================
-      // STATE TRACKING
-      // ==========================================
-      const state = {
-        s1: { q1: false, q2: false, q3: false, q4: false, q5: false },
-        s2: { currentStep: 1, done: false },
-        s3: { currentStep: 1, done: false },
-        s4: { currentStep: 1, done: false, deletedInStep5: false },
-        s5: { q1: false, q2: false }
+      function formatTime(ms) {
+        const totalTenths = Math.floor(ms / 100);
+        const tenths = totalTenths % 10;
+        const totalSeconds = Math.floor(totalTenths / 10);
+        const seconds = totalSeconds % 60;
+        const minutes = Math.floor(totalSeconds / 60);
+        const mm = String(minutes).padStart(2, '0');
+        const ss = String(seconds).padStart(2, '0');
+        return mm + ':' + ss + '.' + tenths;
+      }
+
+      // =========================================================
+      // SMART DIAGNOSTIC VALIDATORS FOR TEXT / TEXTAREA
+      // =========================================================
+      function diagnoseText(rawValue, expected, mode) {
+        const val = normalizeNewlines(rawValue);
+        const exp = normalizeNewlines(expected);
+
+        if (val === exp) {
+          return { valid: true, message: '' };
+        }
+
+        if (val.length === 0) {
+          return { valid: false, message: 'Input is empty.' };
+        }
+
+        // Special validator: Alphabet A-Z
+        if (mode === 'alphabet') {
+          if (/\s/.test(val)) {
+            return { valid: false, message: 'No spaces allowed.' };
+          }
+          if (/[a-z]/.test(val)) {
+            return { valid: false, message: 'Must be UPPERCASE.' };
+          }
+          if (val.length !== 26) {
+            return { valid: false, message: 'Expected 26 letters A-Z, found ' + val.length + '.' };
+          }
+          return { valid: false, message: 'Wrong letter or alphabetical order.' };
+        }
+
+        // Special validator: 1, 2, 3, ... 10
+        if (mode === 'numbers1to10') {
+          if (/^\s/.test(val)) {
+            return { valid: false, message: 'Leading space detected at the start.' };
+          }
+          if (/\s$/.test(val)) {
+            return { valid: false, message: 'Trailing space detected at the end.' };
+          }
+          if (/\s,/.test(val)) {
+            return { valid: false, message: 'Remove space before comma.' };
+          }
+          if (/,\S/.test(val)) {
+            return { valid: false, message: 'Missing space after comma.' };
+          }
+          if (/ {2,}/.test(val)) {
+            return { valid: false, message: 'Extra spaces detected (too many spaces between words).' };
+          }
+          if (!val.includes(',')) {
+            return { valid: false, message: 'Missing commas between numbers.' };
+          }
+          return { valid: false, message: 'Text does not match "1, 2, 3, 4, 5, 6, 7, 8, 9, 10".' };
+        }
+
+        // Special validator: "Hello," x 20 (no spaces)
+        if (mode === 'hello20') {
+          if (/\s/.test(val)) {
+            return { valid: false, message: 'No spaces allowed.' };
+          }
+          if (!val.includes(',')) {
+            return { valid: false, message: 'Missing comma after Hello.' };
+          }
+          if (val.toLowerCase() === exp.toLowerCase()) {
+            return { valid: false, message: 'Wrong capitalization (check UPPERCASE / lowercase).' };
+          }
+          const matches = val.match(/Hello,/g);
+          const count = matches ? matches.length : 0;
+          if (count > 0 && count !== 20 && val === 'Hello,'.repeat(count)) {
+            return { valid: false, message: 'Expected "Hello," 20 times, found ' + count + ' times.' };
+          }
+          const ciMatches = val.match(/hello,/gi);
+          const ciCount = ciMatches ? ciMatches.length : 0;
+          if (ciCount === 20 && count !== 20) {
+            return { valid: false, message: 'Wrong capitalization (must be "Hello,").' };
+          }
+          if (ciCount > 0 && ciCount !== 20) {
+            return { valid: false, message: 'Expected "Hello," 20 times, found ' + ciCount + ' times.' };
+          }
+          return { valid: false, message: 'Must be "Hello," repeated exactly 20 times with no spaces.' };
+        }
+
+        // Multi-line textarea checks
+        if (exp.includes('\n')) {
+          if (val.startsWith('\n')) {
+            return { valid: false, message: 'Extra blank line at start.' };
+          }
+          if (val.endsWith('\n')) {
+            return { valid: false, message: 'Extra blank line at end.' };
+          }
+          const valLines = val.split('\n');
+          const expLines = exp.split('\n');
+          if (valLines.length !== expLines.length) {
+            return { valid: false, message: 'Expected ' + expLines.length + ' lines, found ' + valLines.length + '.' };
+          }
+          for (let i = 0; i < valLines.length; i++) {
+            if (/^ /.test(valLines[i]) && !/^ /.test(expLines[i])) {
+              return { valid: false, message: 'Leading space detected at the start of line ' + (i + 1) + '.' };
+            }
+            if (/ $/.test(valLines[i]) && !/ $/.test(expLines[i])) {
+              return { valid: false, message: 'Trailing space detected at the end of line ' + (i + 1) + '.' };
+            }
+            if (/ {2,}/.test(valLines[i]) && !/ {2,}/.test(expLines[i])) {
+              return { valid: false, message: 'Extra spaces detected on line ' + (i + 1) + '.' };
+            }
+          }
+          if (val.toLowerCase() === exp.toLowerCase()) {
+            return { valid: false, message: 'Wrong capitalization (check UPPERCASE / lowercase).' };
+          }
+          return { valid: false, message: 'Text does not match the required lines.' };
+        }
+
+        // Standard single-line checks
+        if (/^\s/.test(val) && !/^\s/.test(exp)) {
+          return { valid: false, message: 'Leading space detected at the start.' };
+        }
+        if (/\s$/.test(val) && !/\s$/.test(exp)) {
+          return { valid: false, message: 'Trailing space detected at the end.' };
+        }
+        if (/ {2,}/.test(val) && !/ {2,}/.test(exp)) {
+          return { valid: false, message: 'Extra spaces detected (too many spaces between words).' };
+        }
+        if (val.toLowerCase() === exp.toLowerCase()) {
+          return { valid: false, message: 'Wrong capitalization (check UPPERCASE / lowercase).' };
+        }
+        if (!exp.includes(' ') && val.includes(' ')) {
+          return { valid: false, message: 'No spaces allowed.' };
+        }
+        return { valid: false, message: 'Text does not match the required answer.' };
+      }
+
+      // =========================================================
+      // COURSE DEFINITIONS: EASY (8), MEDIUM (13), HARD (18)
+      // =========================================================
+      const COURSES = {
+        easy: {
+          label: 'Easy',
+          exercises: [
+            {
+              type: 'radio',
+              prompt: 'Are you human?',
+              options: [
+                { value: 'yes', label: 'Yes' },
+                { value: 'no', label: 'No' }
+              ],
+              answer: 'yes'
+            },
+            {
+              type: 'dropdown',
+              prompt: 'What color is the sky on a clear day?',
+              options: [
+                { value: '', label: '--' },
+                { value: 'green', label: 'Green' },
+                { value: 'blue', label: 'Blue' },
+                { value: 'purple', label: 'Purple' }
+              ],
+              answer: 'blue'
+            },
+            {
+              type: 'checkbox',
+              prompt: 'Select only the fruits:',
+              options: [
+                { value: 'apple', label: 'Apple' },
+                { value: 'rock', label: 'Rock' },
+                { value: 'banana', label: 'Banana' }
+              ],
+              answers: ['apple', 'banana']
+            },
+            {
+              type: 'button',
+              prompt: 'Press the "Confirm" button (use Tab and Space/Enter):',
+              buttons: ['Cancel', 'Confirm', 'Back'],
+              answer: 'Confirm'
+            },
+            {
+              type: 'text',
+              prompt: 'Type exactly: <code class="target">cat dog bird</code>',
+              answer: 'cat dog bird'
+            },
+            {
+              type: 'text',
+              prompt: 'Same text as Question 5, but delete the last word.',
+              answer: 'cat dog'
+            },
+            {
+              type: 'text',
+              prompt: 'Same text as Question 6, but add <code class="target">red </code> at the start.',
+              answer: 'red cat dog'
+            },
+            {
+              type: 'text',
+              prompt: 'Same text as Question 7, but make the first word UPPERCASE.',
+              answer: 'RED cat dog'
+            }
+          ]
+        },
+
+        medium: {
+          label: 'Medium',
+          exercises: [
+            {
+              type: 'radio',
+              prompt: 'Is 10 greater than 5?',
+              options: [
+                { value: 'yes', label: 'Yes' },
+                { value: 'no', label: 'No' }
+              ],
+              answer: 'yes'
+            },
+            {
+              type: 'dropdown',
+              prompt: 'Which animal can fly?',
+              options: [
+                { value: '', label: '--' },
+                { value: 'fish', label: 'Fish' },
+                { value: 'eagle', label: 'Eagle' },
+                { value: 'cow', label: 'Cow' }
+              ],
+              answer: 'eagle'
+            },
+            {
+              type: 'checkbox',
+              prompt: 'Select only the even numbers:',
+              options: [
+                { value: '2', label: '2' },
+                { value: '5', label: '5' },
+                { value: '8', label: '8' },
+                { value: '9', label: '9' }
+              ],
+              answers: ['2', '8']
+            },
+            {
+              type: 'button',
+              prompt: 'Press the "Continue" button:',
+              buttons: ['Stop', 'Reset', 'Continue', 'Skip'],
+              answer: 'Continue'
+            },
+            {
+              type: 'text',
+              prompt: 'Type these animals in alphabetical order, separated by single spaces: <code class="target">zebra ant dog cat</code>',
+              answer: 'ant cat dog zebra'
+            },
+            {
+              type: 'text',
+              prompt: 'Same text as Question 5, but delete the second word.',
+              answer: 'ant dog zebra'
+            },
+            {
+              type: 'text',
+              prompt: 'Same text as Question 6, but make the last word UPPERCASE.',
+              answer: 'ant dog ZEBRA'
+            },
+            {
+              type: 'text',
+              prompt: 'Same text as Question 7, but replace all spaces with commas <code class="target">,</code> (no spaces).',
+              answer: 'ant,dog,ZEBRA'
+            },
+            {
+              type: 'text',
+              prompt: 'Same text as Question 8, but add <code class="target">list:</code> at the very start.',
+              answer: 'list:ant,dog,ZEBRA'
+            },
+            {
+              type: 'radio',
+              prompt: 'Are you in Antarctica right now?',
+              options: [
+                { value: 'yes', label: 'Yes' },
+                { value: 'no', label: 'No' }
+              ],
+              answer: 'no'
+            },
+            {
+              type: 'textarea',
+              prompt: 'Type these 2 lines exactly:<br><code class="target">alpha line</code><br><code class="target">beta line</code>',
+              rows: 3,
+              answer: 'alpha line\nbeta line'
+            },
+            {
+              type: 'textarea',
+              prompt: 'Same text as Question 11, but swap the two lines (beta line first, alpha line second).',
+              rows: 3,
+              answer: 'beta line\nalpha line'
+            },
+            {
+              type: 'dropdown',
+              prompt: 'How many days are in a week?',
+              options: [
+                { value: '', label: '--' },
+                { value: '5', label: '5' },
+                { value: '7', label: '7' },
+                { value: '10', label: '10' }
+              ],
+              answer: '7'
+            }
+          ]
+        },
+
+        hard: {
+          label: 'Hard',
+          exercises: [
+            {
+              type: 'radio',
+              prompt: 'Is water wet?',
+              options: [
+                { value: 'yes', label: 'Yes' },
+                { value: 'no', label: 'No' }
+              ],
+              answer: 'yes'
+            },
+            {
+              type: 'dropdown',
+              prompt: 'Which is a programming language?',
+              options: [
+                { value: '', label: '--' },
+                { value: 'banana', label: 'Banana' },
+                { value: 'python', label: 'Python' },
+                { value: 'chair', label: 'Chair' }
+              ],
+              answer: 'python'
+            },
+            {
+              type: 'checkbox',
+              prompt: 'Select only the days of the weekend:',
+              options: [
+                { value: 'mon', label: 'Monday' },
+                { value: 'sat', label: 'Saturday' },
+                { value: 'wed', label: 'Wednesday' },
+                { value: 'sun', label: 'Sunday' }
+              ],
+              answers: ['sat', 'sun']
+            },
+            {
+              type: 'text',
+              prompt: 'Type exactly: <code class="target">fast keyboard skills save time</code>',
+              answer: 'fast keyboard skills save time'
+            },
+            {
+              type: 'text',
+              prompt: 'Same text as Question 4, but delete the last word.',
+              answer: 'fast keyboard skills save'
+            },
+            {
+              type: 'text',
+              prompt: 'Same text as Question 5, but make the third word UPPERCASE.',
+              answer: 'fast keyboard SKILLS save'
+            },
+            {
+              type: 'text',
+              prompt: 'Same text as Question 6, but replace all spaces with hyphens <code class="target">-</code>.',
+              answer: 'fast-keyboard-SKILLS-save'
+            },
+            {
+              type: 'text',
+              prompt: 'Same text as Question 7, but insert <code class="target">START </code> at the very beginning.',
+              answer: 'START fast-keyboard-SKILLS-save'
+            },
+            {
+              type: 'text',
+              prompt: 'Write the entire English alphabet in UPPERCASE (no spaces):',
+              answer: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
+              validatorMode: 'alphabet'
+            },
+            {
+              type: 'text',
+              prompt: 'Write the numbers 1 to 10 separated by a comma and a space (e.g. <code class="target">1, 2, ...</code>):',
+              answer: '1, 2, 3, 4, 5, 6, 7, 8, 9, 10',
+              validatorMode: 'numbers1to10'
+            },
+            {
+              type: 'text',
+              prompt: 'Write <code class="target">Hello,</code> exactly 20 times with no spaces:',
+              answer: 'Hello,'.repeat(20),
+              validatorMode: 'hello20'
+            },
+            {
+              type: 'button',
+              prompt: 'Press the "Execute" button:',
+              buttons: ['Abort', 'Pause', 'Execute', 'Clear'],
+              answer: 'Execute'
+            },
+            {
+              type: 'textarea',
+              prompt: 'Type these 3 lines exactly:<br><code class="target">one</code><br><code class="target">two</code><br><code class="target">three</code>',
+              rows: 4,
+              answer: 'one\ntwo\nthree'
+            },
+            {
+              type: 'textarea',
+              prompt: 'Same text as Question 13, but move the third line to the first line (3 lines total).',
+              rows: 4,
+              answer: 'three\none\ntwo'
+            },
+            {
+              type: 'textarea',
+              prompt: 'Same text as Question 14, but add <code class="target">!</code> to the end of every line.',
+              rows: 4,
+              answer: 'three!\none!\ntwo!'
+            },
+            {
+              type: 'radio',
+              prompt: 'Does 2 + 2 equal 5?',
+              options: [
+                { value: 'yes', label: 'Yes' },
+                { value: 'no', label: 'No' }
+              ],
+              answer: 'no'
+            },
+            {
+              type: 'dropdown',
+              prompt: 'Select the largest number:',
+              options: [
+                { value: '', label: '--' },
+                { value: '12', label: '12' },
+                { value: '99', label: '99' },
+                { value: '45', label: '45' }
+              ],
+              answer: '99'
+            },
+            {
+              type: 'checkbox',
+              prompt: 'Check the "Done" box to finish:',
+              options: [
+                { value: 'done', label: 'Done' }
+              ],
+              answers: ['done']
+            }
+          ]
+        }
       };
 
-      // ==========================================
-      // SECTION 1: BASIC CONTROLS
-      // ==========================================
-      function updateSection1Status() {
-        const allDone = state.s1.q1 && state.s1.q2 && state.s1.q3 && state.s1.q4 && state.s1.q5;
-        setVisible(document.getElementById('sec1-tick'), allDone);
-      }
+      // =========================================================
+      // APPLICATION STATE
+      // =========================================================
+      let currentModeKey = null;
+      let completionFlags = [];
+      let timerStartMs = 0;
+      let timerIntervalId = null;
+      let isFinished = false;
 
-      // 1.1 Radio: Are you human? (Correct: yes)
-      document.querySelectorAll('input[name="s1q1"]').forEach(function (radio) {
-        radio.addEventListener('change', function () {
-          const isYes = this.value === 'yes';
-          state.s1.q1 = isYes;
-          setVisible(document.getElementById('s1q1-tick'), isYes);
-          setVisible(document.getElementById('s1q1-err'), !isYes);
-          updateSection1Status();
-        });
-      });
+      const startScreen = document.getElementById('start-screen');
+      const courseScreen = document.getElementById('course-screen');
+      const completionScreen = document.getElementById('completion-screen');
+      const exercisesContainer = document.getElementById('exercises-container');
 
-      // 1.2 Dropdown: Are you over 16? (Correct: yes)
-      const s1q2Select = document.getElementById('s1q2-select');
-      s1q2Select.addEventListener('change', function () {
-        const val = this.value;
-        const isYes = val === 'yes';
-        const isNo = val === 'no';
-        state.s1.q2 = isYes;
-        setVisible(document.getElementById('s1q2-tick'), isYes);
-        setVisible(document.getElementById('s1q2-err'), isNo);
-        updateSection1Status();
-      });
+      const statusModeEl = document.getElementById('status-mode');
+      const statusTimerEl = document.getElementById('status-timer');
+      const statusProgressEl = document.getElementById('status-progress');
 
-      // 1.3 Radio: Are you in Germany right now? (Correct: no)
-      document.querySelectorAll('input[name="s1q3"]').forEach(function (radio) {
-        radio.addEventListener('change', function () {
-          const isNo = this.value === 'no';
-          state.s1.q3 = isNo;
-          setVisible(document.getElementById('s1q3-tick'), isNo);
-          setVisible(document.getElementById('s1q3-err'), !isNo);
-          updateSection1Status();
-        });
-      });
+      const finalModeEl = document.getElementById('final-mode');
+      const finalTimeEl = document.getElementById('final-time');
 
-      // 1.4 Checkboxes: Select only the animals (Cat & Dog checked, Table & Chair unchecked)
-      const s1q4Cat = document.getElementById('s1q4-cat');
-      const s1q4Table = document.getElementById('s1q4-table');
-      const s1q4Dog = document.getElementById('s1q4-dog');
-      const s1q4Chair = document.getElementById('s1q4-chair');
-
-      function checkS1Q4() {
-        const wrongChecked = s1q4Table.checked || s1q4Chair.checked;
-        const correct = s1q4Cat.checked && s1q4Dog.checked && !wrongChecked;
-        state.s1.q4 = correct;
-        setVisible(document.getElementById('s1q4-tick'), correct);
-        setVisible(document.getElementById('s1q4-err'), wrongChecked);
-        updateSection1Status();
-      }
-      [s1q4Cat, s1q4Table, s1q4Dog, s1q4Chair].forEach(function (cb) {
-        cb.addEventListener('change', checkS1Q4);
-      });
-
-      // 1.5 Buttons: Press 'Next'
-      document.getElementById('s1q5-wrong').addEventListener('click', function () {
-        state.s1.q5 = false;
-        setVisible(document.getElementById('s1q5-tick'), false);
-        setVisible(document.getElementById('s1q5-err'), true);
-        updateSection1Status();
-      });
-
-      document.getElementById('s1q5-cancel').addEventListener('click', function () {
-        state.s1.q5 = false;
-        setVisible(document.getElementById('s1q5-tick'), false);
-        setVisible(document.getElementById('s1q5-err'), true);
-        updateSection1Status();
-      });
-
-      document.getElementById('s1q5-next').addEventListener('click', function () {
-        state.s1.q5 = true;
-        setVisible(document.getElementById('s1q5-tick'), true);
-        setVisible(document.getElementById('s1q5-err'), false);
-        updateSection1Status();
-      });
-
-      // ==========================================
-      // SECTION 2: SINGLE-LINE TEXT EDITING
-      // ==========================================
-      const s2Expected = [
-        'ant cat dog zebra',
-        'ant cat DOG zebra',
-        'ant cat DOG',
-        'fish ant cat DOG',
-        'fish,ant,cat,DOG'
-      ];
-      const s2Input = document.getElementById('s2-input');
-      const s2Err = document.getElementById('s2-err');
-
-      function checkS2Progress() {
-        if (state.s2.done) return;
-        const stepIdx = state.s2.currentStep - 1;
-        if (s2Input.value === s2Expected[stepIdx]) {
-          // Mark current step complete
-          setVisible(document.getElementById('s2-tick-' + state.s2.currentStep), true);
-          setVisible(s2Err, false);
-
-          if (state.s2.currentStep < s2Expected.length) {
-            state.s2.currentStep += 1;
-            setVisible(document.getElementById('s2-step-' + state.s2.currentStep), true);
-          } else {
-            state.s2.done = true;
-            setVisible(document.getElementById('sec2-tick'), true);
-          }
+      // =========================================================
+      // TIMER & COMPLETION LOGIC
+      // =========================================================
+      function stopTimer() {
+        if (timerIntervalId !== null) {
+          clearInterval(timerIntervalId);
+          timerIntervalId = null;
         }
       }
 
-      function validateS2Error() {
-        if (state.s2.done) return;
-        const stepIdx = state.s2.currentStep - 1;
-        if (s2Input.value !== s2Expected[stepIdx]) {
-          setVisible(s2Err, true);
+      function startTimer() {
+        stopTimer();
+        timerStartMs = performance.now();
+        statusTimerEl.textContent = 'Time: 00:00.0';
+        timerIntervalId = setInterval(function () {
+          const elapsed = performance.now() - timerStartMs;
+          statusTimerEl.textContent = 'Time: ' + formatTime(elapsed);
+        }, 100);
+      }
+
+      function updateProgressAndCheckFinish() {
+        if (isFinished) return;
+        const total = completionFlags.length;
+        let doneCount = 0;
+        for (let i = 0; i < total; i++) {
+          if (completionFlags[i]) doneCount++;
+        }
+        statusProgressEl.textContent = 'Completed: ' + doneCount + ' / ' + total;
+
+        if (total > 0 && doneCount === total) {
+          isFinished = true;
+          stopTimer();
+          const finalElapsed = performance.now() - timerStartMs;
+          const formatted = formatTime(finalElapsed);
+          const modeLabel = COURSES[currentModeKey].label;
+
+          finalModeEl.textContent = 'Mode: ' + modeLabel;
+          finalTimeEl.textContent = 'Time: ' + formatted;
+
+          setVisible(courseScreen, false);
+          setVisible(completionScreen, true);
+          window.scrollTo(0, 0);
+
+          // Focus the Back to Start button for keyboard-only flow
+          document.getElementById('btn-back-start').focus();
         }
       }
 
-      s2Input.addEventListener('input', checkS2Progress);
-      s2Input.addEventListener('blur', validateS2Error);
-      s2Input.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter') {
-          e.preventDefault();
-          checkS2Progress();
-          validateS2Error();
-        }
-      });
-
-      // ==========================================
-      // SECTION 3: SELECT ALL, COPY, CUT, PASTE
-      // ==========================================
-      const s3BoxB = document.getElementById('s3-box-b');
-      const s3BoxC = document.getElementById('s3-box-c');
-      const s3Err = document.getElementById('s3-err');
-
-      const s3Expected = [
-        'keyboard shortcuts save time',
-        'keyboard save time shortcuts',
-        'keyboard save time shortcuts keyboard save time shortcuts'
-      ];
-
-      function checkS3Progress() {
-        if (state.s3.done) return;
-        let matched = false;
-        if (state.s3.currentStep === 1 && s3BoxB.value === s3Expected[0]) {
-          matched = true;
-        } else if (state.s3.currentStep === 2 && s3BoxB.value === s3Expected[1]) {
-          matched = true;
-        } else if (state.s3.currentStep === 3 && s3BoxC.value === s3Expected[2]) {
-          matched = true;
-        }
-
-        if (matched) {
-          setVisible(document.getElementById('s3-tick-' + state.s3.currentStep), true);
-          setVisible(s3Err, false);
-
-          if (state.s3.currentStep < 3) {
-            state.s3.currentStep += 1;
-            setVisible(document.getElementById('s3-step-' + state.s3.currentStep), true);
-          } else {
-            state.s3.done = true;
-            setVisible(document.getElementById('sec3-tick'), true);
-          }
-        }
-      }
-
-      function validateS3Error(sourceBox) {
-        if (state.s3.done) return;
-        if ((state.s3.currentStep === 1 || state.s3.currentStep === 2) && sourceBox === s3BoxB) {
-          if (s3BoxB.value !== s3Expected[state.s3.currentStep - 1]) {
-            setVisible(s3Err, true);
-          }
-        } else if (state.s3.currentStep === 3 && sourceBox === s3BoxC) {
-          if (s3BoxC.value !== s3Expected[2]) {
-            setVisible(s3Err, true);
-          }
-        }
-      }
-
-      [s3BoxB, s3BoxC].forEach(function (box) {
-        box.addEventListener('input', checkS3Progress);
-        box.addEventListener('blur', function () {
-          validateS3Error(box);
-        });
-        box.addEventListener('keydown', function (e) {
-          if (e.key === 'Enter') {
-            e.preventDefault();
-            checkS3Progress();
-            validateS3Error(box);
-          }
-        });
-      });
-
-      // ==========================================
-      // SECTION 4: MULTI-LINE TEXT EDITING & UNDO
-      // ==========================================
-      const s4Textarea = document.getElementById('s4-textarea');
-      const s4Err = document.getElementById('s4-err');
-
-      const s4Expected = [
-        'first line of text.\nsecond line is wrong\nthird line here\nfourth line last',
-        'first line of text.\nsecond line is right\nthird line here\nfourth line last',
-        'fourth line last\nfirst line of text.\nsecond line is right\nthird line here',
-        '1. fourth line last\nfirst line of text.\nsecond line is right\nthird line here'
-      ];
-
-      function checkS4Progress() {
-        if (state.s4.done) return;
-        const val = normalizeText(s4Textarea.value);
-
-        if (state.s4.currentStep <= 4) {
-          const expected = s4Expected[state.s4.currentStep - 1];
-          if (val === expected) {
-            setVisible(document.getElementById('s4-tick-' + state.s4.currentStep), true);
-            setVisible(s4Err, false);
-            state.s4.currentStep += 1;
-            setVisible(document.getElementById('s4-step-' + state.s4.currentStep), true);
-          }
-        } else if (state.s4.currentStep === 5) {
-          // Step 5: Must become completely empty first, then return to Step 4 text via Undo
-          if (val === '') {
-            state.s4.deletedInStep5 = true;
-          } else if (state.s4.deletedInStep5 && val === s4Expected[3]) {
-            setVisible(document.getElementById('s4-tick-5'), true);
-            setVisible(s4Err, false);
-            state.s4.done = true;
-            setVisible(document.getElementById('sec4-tick'), true);
-          }
-        }
-      }
-
-      s4Textarea.addEventListener('input', checkS4Progress);
-      s4Textarea.addEventListener('blur', function () {
-        if (state.s4.done) return;
-        const val = normalizeText(s4Textarea.value);
-        if (state.s4.currentStep <= 4) {
-          if (val !== s4Expected[state.s4.currentStep - 1]) {
-            setVisible(s4Err, true);
-          }
-        } else if (state.s4.currentStep === 5) {
-          // Still not complete on blur (e.g., left empty without undoing, or wrong text)
-          setVisible(s4Err, true);
-        }
-      });
-
-      // ==========================================
-      // SECTION 5: FINAL CHECK & COMPLETION
-      // ==========================================
-      function updateSection5Status() {
-        const allDone = state.s5.q1 && state.s5.q2;
-        setVisible(document.getElementById('sec5-tick'), allDone);
-      }
-
-      const s5q1Select = document.getElementById('s5q1-select');
-      s5q1Select.addEventListener('change', function () {
-        const val = this.value;
-        const isYes = val === 'yes';
-        const isNo = val === 'no';
-        state.s5.q1 = isYes;
-        setVisible(document.getElementById('s5q1-tick'), isYes);
-        setVisible(document.getElementById('s5q1-err'), isNo);
-        updateSection5Status();
-      });
-
-      const s5q2Finished = document.getElementById('s5q2-finished');
-      s5q2Finished.addEventListener('change', function () {
-        state.s5.q2 = this.checked;
-        setVisible(document.getElementById('s5q2-tick'), this.checked);
-        updateSection5Status();
-      });
-
-      const s5CompleteBtn = document.getElementById('s5-complete-btn');
-      const s5Err = document.getElementById('s5-err');
-
-      s5CompleteBtn.addEventListener('click', function () {
-        const incompleteSections = [];
-
-        const s1Done = state.s1.q1 && state.s1.q2 && state.s1.q3 && state.s1.q4 && state.s1.q5;
-        if (!s1Done) incompleteSections.push('Section 1');
-        if (!state.s2.done) incompleteSections.push('Section 2');
-        if (!state.s3.done) incompleteSections.push('Section 3');
-        if (!state.s4.done) incompleteSections.push('Section 4');
-        if (!(state.s5.q1 && state.s5.q2)) incompleteSections.push('Section 5');
-
-        if (incompleteSections.length > 0) {
-          s5Err.textContent = 'Incomplete: ' + incompleteSections.join(', ') + '.';
-          setVisible(s5Err, true);
-          return;
-        }
-
-        // All sections complete: show plain white completion screen with secret word
-        setVisible(s5Err, false);
-        setVisible(document.getElementById('course-container'), false);
-        setVisible(document.getElementById('completion-screen'), true);
+      function showStartScreen() {
+        stopTimer();
+        isFinished = false;
+        currentModeKey = null;
+        exercisesContainer.innerHTML = '';
+        setVisible(courseScreen, false);
+        setVisible(completionScreen, false);
+        setVisible(startScreen, true);
         window.scrollTo(0, 0);
+        document.getElementById('btn-mode-easy').focus();
+      }
+
+      // =========================================================
+      // RENDER COURSE EXERCISES
+      // =========================================================
+      function startCourse(modeKey) {
+        const course = COURSES[modeKey];
+        if (!course) return;
+
+        currentModeKey = modeKey;
+        isFinished = false;
+        completionFlags = new Array(course.exercises.length).fill(false);
+
+        statusModeEl.textContent = 'Mode: ' + course.label;
+        statusProgressEl.textContent = 'Completed: 0 / ' + course.exercises.length;
+
+        exercisesContainer.innerHTML = '';
+
+        course.exercises.forEach(function (ex, idx) {
+          const qNum = idx + 1;
+          const card = document.createElement('section');
+          card.className = 'border border-[#bbb] p-4 rounded bg-white';
+
+          // Header row: Question number, prompt, and green tick box
+          const header = document.createElement('div');
+          header.className = 'mb-2 flex items-start justify-between gap-2';
+
+          const promptWrap = document.createElement('div');
+          promptWrap.className = 'text-sm sm:text-base leading-snug';
+          promptWrap.innerHTML = '<strong>' + qNum + '.</strong> ' + ex.prompt;
+
+          const tick = document.createElement('span');
+          tick.className = 'tick-box hidden-el';
+          tick.textContent = '✓';
+          tick.setAttribute('aria-label', 'Question ' + qNum + ' complete');
+
+          header.appendChild(promptWrap);
+          header.appendChild(tick);
+          card.appendChild(header);
+
+          // Red diagnostic error box (placed directly after instructions, hidden until interacted & wrong)
+          const errBox = document.createElement('div');
+          errBox.className = 'error-box hidden-el';
+          errBox.setAttribute('role', 'alert');
+          card.appendChild(errBox);
+
+          // Helper to set valid/invalid state for this exercise
+          function setExerciseState(isValid, errorMsg, showError) {
+            completionFlags[idx] = isValid;
+            setVisible(tick, isValid);
+            if (!isValid && showError && errorMsg) {
+              errBox.textContent = errorMsg;
+              setVisible(errBox, true);
+            } else {
+              setVisible(errBox, false);
+            }
+            updateProgressAndCheckFinish();
+          }
+
+          // Control container
+          const ctrlWrap = document.createElement('div');
+          ctrlWrap.className = 'mt-2';
+
+          // ----- RADIO -----
+          if (ex.type === 'radio') {
+            const group = document.createElement('div');
+            group.className = 'flex flex-wrap items-center gap-6';
+            ex.options.forEach(function (opt) {
+              const label = document.createElement('label');
+              label.className = 'inline-flex items-center gap-2 cursor-pointer p-1';
+              const input = document.createElement('input');
+              input.type = 'radio';
+              input.name = 'q-' + qNum;
+              input.value = opt.value;
+              input.addEventListener('change', function () {
+                const ok = this.value === ex.answer;
+                setExerciseState(ok, 'Incorrect answer.', !ok);
+              });
+              label.appendChild(input);
+              label.appendChild(document.createTextNode(' ' + opt.label));
+              group.appendChild(label);
+            });
+            ctrlWrap.appendChild(group);
+          }
+
+          // ----- DROPDOWN -----
+          else if (ex.type === 'dropdown') {
+            const select = document.createElement('select');
+            select.className = 'w-48';
+            select.setAttribute('aria-label', 'Question ' + qNum);
+            ex.options.forEach(function (opt) {
+              const option = document.createElement('option');
+              option.value = opt.value;
+              option.textContent = opt.label;
+              select.appendChild(option);
+            });
+            let touched = false;
+            select.addEventListener('change', function () {
+              touched = true;
+              const ok = this.value === ex.answer;
+              const msg = this.value === '' ? 'Please select an option.' : 'Incorrect option selected.';
+              setExerciseState(ok, msg, !ok);
+            });
+            select.addEventListener('blur', function () {
+              if (touched && this.value !== ex.answer) {
+                const msg = this.value === '' ? 'Please select an option.' : 'Incorrect option selected.';
+                setExerciseState(false, msg, true);
+              }
+            });
+            ctrlWrap.appendChild(select);
+          }
+
+          // ----- CHECKBOX -----
+          else if (ex.type === 'checkbox') {
+            const group = document.createElement('div');
+            group.className = 'flex flex-wrap items-center gap-6';
+            const boxes = [];
+            let touched = false;
+
+            function evaluateCheckboxes(onBlur) {
+              const checkedVals = boxes.filter(function (b) { return b.checked; }).map(function (b) { return b.value; });
+              const hasWrong = checkedVals.some(function (v) { return ex.answers.indexOf(v) === -1; });
+              const allRightChecked = ex.answers.every(function (ans) { return checkedVals.indexOf(ans) !== -1; });
+              const ok = !hasWrong && allRightChecked;
+
+              if (ok) {
+                setExerciseState(true, '', false);
+              } else if (hasWrong) {
+                setExerciseState(false, 'Incorrect item selected. Uncheck wrong options.', true);
+              } else if (onBlur && touched) {
+                setExerciseState(false, 'Not all required items are selected.', true);
+              } else {
+                setExerciseState(false, '', false);
+              }
+            }
+
+            ex.options.forEach(function (opt) {
+              const label = document.createElement('label');
+              label.className = 'inline-flex items-center gap-2 cursor-pointer p-1';
+              const input = document.createElement('input');
+              input.type = 'checkbox';
+              input.value = opt.value;
+              input.addEventListener('change', function () {
+                touched = true;
+                evaluateCheckboxes(false);
+              });
+              input.addEventListener('blur', function () {
+                evaluateCheckboxes(true);
+              });
+              boxes.push(input);
+              label.appendChild(input);
+              label.appendChild(document.createTextNode(' ' + opt.label));
+              group.appendChild(label);
+            });
+            ctrlWrap.appendChild(group);
+          }
+
+          // ----- BUTTON -----
+          else if (ex.type === 'button') {
+            const group = document.createElement('div');
+            group.className = 'flex flex-wrap items-center gap-3';
+            const btnEls = [];
+            ex.buttons.forEach(function (btnLabel) {
+              const btn = document.createElement('button');
+              btn.type = 'button';
+              btn.className = 'ctrl-btn';
+              btn.textContent = btnLabel;
+              btn.addEventListener('click', function () {
+                btnEls.forEach(function (b) { b.classList.remove('selected-btn'); });
+                btn.classList.add('selected-btn');
+                const ok = btnLabel === ex.answer;
+                setExerciseState(ok, 'Wrong button pressed. Press "' + ex.answer + '".', !ok);
+              });
+              btnEls.push(btn);
+              group.appendChild(btn);
+            });
+            ctrlWrap.appendChild(group);
+          }
+
+          // ----- TEXT INPUT -----
+          else if (ex.type === 'text') {
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.className = 'w-full';
+            input.autocomplete = 'off';
+            input.setAttribute('autocorrect', 'off');
+            input.setAttribute('autocapitalize', 'off');
+            input.spellcheck = false;
+            input.setAttribute('aria-label', 'Question ' + qNum + ' input');
+
+            let interacted = false;
+
+            input.addEventListener('input', function () {
+              interacted = true;
+              const res = diagnoseText(this.value, ex.answer, ex.validatorMode);
+              if (res.valid) {
+                setExerciseState(true, '', false);
+              } else {
+                // While typing, show error if it was already wrong or has obvious spacing issues
+                const showImmediate = this.value.length > 0 && (
+                  /^\s/.test(this.value) ||
+                  / {2,}/.test(this.value) ||
+                  this.value.length >= ex.answer.length
+                );
+                setExerciseState(false, res.message, showImmediate);
+              }
+            });
+
+            input.addEventListener('blur', function () {
+              if (!interacted && this.value.length === 0) return;
+              const res = diagnoseText(this.value, ex.answer, ex.validatorMode);
+              setExerciseState(res.valid, res.message, !res.valid);
+            });
+
+            input.addEventListener('keydown', function (e) {
+              if (e.key === 'Enter') {
+                e.preventDefault();
+                interacted = true;
+                const res = diagnoseText(this.value, ex.answer, ex.validatorMode);
+                setExerciseState(res.valid, res.message, !res.valid);
+              }
+            });
+
+            ctrlWrap.appendChild(input);
+          }
+
+          // ----- TEXTAREA -----
+          else if (ex.type === 'textarea') {
+            const textarea = document.createElement('textarea');
+            textarea.rows = ex.rows || 4;
+            textarea.className = 'w-full';
+            textarea.autocomplete = 'off';
+            textarea.setAttribute('autocorrect', 'off');
+            textarea.setAttribute('autocapitalize', 'off');
+            textarea.spellcheck = false;
+            textarea.setAttribute('aria-label', 'Question ' + qNum + ' text area');
+
+            let interacted = false;
+
+            textarea.addEventListener('input', function () {
+              interacted = true;
+              const res = diagnoseText(this.value, ex.answer, ex.validatorMode);
+              if (res.valid) {
+                setExerciseState(true, '', false);
+              } else {
+                const showImmediate = this.value.length >= ex.answer.length;
+                setExerciseState(false, res.message, showImmediate);
+              }
+            });
+
+            textarea.addEventListener('blur', function () {
+              if (!interacted && this.value.length === 0) return;
+              const res = diagnoseText(this.value, ex.answer, ex.validatorMode);
+              setExerciseState(res.valid, res.message, !res.valid);
+            });
+
+            ctrlWrap.appendChild(textarea);
+          }
+
+          card.appendChild(ctrlWrap);
+          exercisesContainer.appendChild(card);
+        });
+
+        setVisible(startScreen, false);
+        setVisible(completionScreen, false);
+        setVisible(courseScreen, true);
+        window.scrollTo(0, 0);
+
+        startTimer();
+
+        // Focus the first interactive control in Question 1
+        const firstFocusable = exercisesContainer.querySelector('input, select, textarea, button');
+        if (firstFocusable) {
+          firstFocusable.focus();
+        }
+      }
+
+      // =========================================================
+      // EVENT LISTENERS FOR NAVIGATION
+      // =========================================================
+      document.getElementById('btn-mode-easy').addEventListener('click', function () {
+        startCourse('easy');
+      });
+      document.getElementById('btn-mode-medium').addEventListener('click', function () {
+        startCourse('medium');
+      });
+      document.getElementById('btn-mode-hard').addEventListener('click', function () {
+        startCourse('hard');
+      });
+      document.getElementById('btn-quit').addEventListener('click', showStartScreen);
+      document.getElementById('btn-back-start').addEventListener('click', showStartScreen);
+
+      // Focus Easy button on initial load
+      window.addEventListener('load', function () {
+        document.getElementById('btn-mode-easy').focus();
       });
     })();
   </script>
